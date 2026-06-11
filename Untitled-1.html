@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pertunangan Nicky & Melbie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #EDE9E3; /* Champagne Beige */
+            color: #4A3B32;
+            overflow: hidden;
+        }
+
+        /* --------------------------
+           Halaman Envelope / Cover Awal
+        -------------------------- */
+        .envelope-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2)), url('1.jpg') no-repeat center center;
+            background-size: contain;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .envelope-overlay.slide-up {
+            transform: translateY(-100%);
+        }
+
+        .envelope-content {
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            padding: 20px;
+            color: #FFFFFF;
+        }
+
+        .envelope-content .subtitle {
+            font-size: 10pt;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #FFFFFF;
+            font-weight: 400;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .envelope-content h1 {
+            font-family: 'Georgia', serif;
+            font-size: 38pt;
+            color: #FFFFFF;
+            font-weight: normal;
+            margin: 10px 0;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .envelope-content .and-sign {
+            font-family: 'Georgia', serif;
+            font-size: 22pt;
+            color: #FFFFFF;
+            display: block;
+            margin: 2px 0;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .btn-open-premium {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: #FFFFFF;
+            padding: 14px 45px;
+            font-size: 11pt;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-top: 40px;
+        }
+
+        .btn-open-premium:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.03);
+        }
+
+        .cover-line {
+            width: 60px;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.4);
+            margin: 30px auto 0 auto;
+        }
+
+        /* --------------------------
+           Isi Kandungan Utama (Boleh Scroll)
+        -------------------------- */
+        .main-scroll-container {
+            height: 100%;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .main-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 25px rgba(0,0,0,0.08);
+            min-height: 100vh;
+            border-left: 1px solid #D4C8BA;
+            border-right: 1px solid #D4C8BA;
+        }
+
+        .card-section {
+            padding: 70px 25px;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px dashed #BBA38C;
+        }
+
+        .card-section:last-child {
+            border-bottom: none;
+        }
+
+        .ornament {
+            font-size: 26px;
+            color: #BBA38C;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 11pt;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #A47864;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 28pt;
+            color: #A47864;
+            font-weight: normal;
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+
+        .and-sign {
+            font-family: 'Georgia', serif;
+            font-size: 22pt;
+            color: #BBA38C;
+            display: block;
+            margin: 8px 0;
+            font-style: italic;
+        }
+
+        h2 {
+            font-family: 'Georgia', serif;
+            font-size: 20pt;
+            color: #A47864;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        .script-text {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 11.5pt;
+            color: #6E5D53;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .info-box {
+            background-color: #EDE9E3;
+            border: 1px solid #D4C8BA;
+            border-radius: 15px;
+            padding: 30px 15px;
+            margin: 25px 0;
+        }
+
+        .date-highlight {
+            font-size: 15pt;
+            font-weight: bold;
+            color: #A47864;
+            margin-bottom: 8px;
+        }
+
+        .time-highlight, .location-highlight {
+            font-size: 11pt;
+            color: #4A3B32;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #A47864;
+            color: #FFFFFF;
+            padding: 14px 28px;
+            font-size: 11pt;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(164, 120, 100, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-maps {
+            background-color: #BBA38C;
+            box-shadow: 0 4px 15px rgba(187, 163, 140, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(164, 120, 100, 0.85);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #FFF;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .spinning {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Borang Kehadiran RSVP */
+        .rsvp-form {
+            text-align: left;
+            background: #FDFBF9;
+            border: 1px solid #EDE9E3;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10pt;
+            font-weight: bold;
+            color: #6E5D53;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D4C8BA;
+            border-radius: 8px;
+            font-size: 11pt;
+            background-color: #FFFFFF;
+            color: #4A3B32;
+        }
+
+        .radio-option {
+            margin-bottom: 10px;
+            font-size: 11pt;
+            display: block;
+            cursor: pointer;
+        }
+
+        .radio-option input {
+            margin-right: 8px;
+        }
+
+        .footer-text {
+            font-size: 10pt;
+            color: #A47864;
+            margin-top: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* --------------------------
+           Bahagian Galeri Foto & Lightbox
+        -------------------------- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            cursor: pointer;
+            border: 1px solid #EDE9E3;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 15px rgba(164, 120, 100, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Lightbox Fullscreen View */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10001;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .lightbox-overlay img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox-overlay.active img {
+            transform: scale(1);
+        }
+
+        /* --------------------------
+           Custom Modal Alert Box
+        -------------------------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-message {
+            font-size: 11pt;
+            color: #4A3B32;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-modal {
+            background: #A47864;
+            color: #fff;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            font-size: 10pt;
+            cursor: pointer;
+            width: 100%;
+            max-width: 150px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Modal Popup -->
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-box">
+            <div class="modal-message" id="modalMessage">Mesej di sini</div>
+            <button class="btn-modal" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Lightbox Zum Gambar -->
+    <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="Momen Pertunangan">
+    </div>
+
+    <div id="musicBtn" class="music-control spinning" onclick="toggleMusic()">🎵</div>
+
+    <audio id="myAudio" loop>
+        <source src="The Blessing.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="envelope-overlay" id="envelopeOverlay">
+        <div class="envelope-content animate__animated animate__fadeInUp">
+            <p class="subtitle">THE ENGAGEMENT OF</p>
+            <h1>
+                Nickystanley
+                <span class="and-sign">&</span>
+                Melbie Obby
+            </h1>
+            <div class="cover-line"></div>
+
+            <button class="btn-open-premium" onclick="openInvitation()">
+                Open Invitation
+            </button>
+        </div>
+    </div>
+
+    <div class="main-scroll-container">
+        <div class="main-container">
+
+            <div class="section card-section">
+                <div class="ornament">💍</div>
+                <p class="subtitle">THE ENGAGEMENT OF</p>
+                
+                <h1>
+                    Nickystanley Meridin
+                    <span class="and-sign">&</span>
+                    Melbie Obby
+                </h1>
+
+                <div class="script-text" style="margin-top: 40px; padding: 0 10px;">
+                    "Dua lebih baik dari pada seorang diri, karena mereka menerima upah yang baik dalam jerih payah mereka. Karena kalau mereka jatuh, yang seorang mengangkat temannya..."
+                    <br><span style="font-weight: bold; display: block; margin-top: 12px; font-size: 10pt;">— Pengkhotbah 4:9-10</span>
+                </div>
+            </div>
+
+            <div class="section card-section">
+                <div class="ornament">🌹</div>
+                <h2>Undangan Mesra</h2>
+                
+                <p style="font-size: 11pt; color: #555; padding: 0 5px;">
+                    Kami sekeluarga dengan segala hormatnya menjemput Tuan/Puan/Encik/Cik untuk hadir memeriahkan Majlis Pertunangan kami.
+                </p>
+
+                <div class="info-box">
+                    <div class="date-highlight">Sabtu, 20 Disember 2026</div>
+                    <div class="time-highlight" style="margin-bottom: 15px;">Masa: 10.00 Pagi – 2.00 Petang</div>
+                    
+                    <div style="border-top: 1px dashed #D4C8BA; margin: 15px 0;"></div>
+                    
+                    <div class="location-highlight">
+                        <strong>Lokasi:</strong><br>
+                        Navita Multipurpose Hall,<br>
+                        Tuaran
+                    </div>
+                </div>
+
+                <p style="font-size: 10.5pt; margin-bottom: 12px; color: #6E5D53;">Tekan butang di bawah untuk navigasi terus ke lokasi majlis:</p>
+                <a href="https://maps.google.com" target="_blank" class="btn btn-maps">
+                    📍 Buka Google Maps
+                </a>
+            </div>
+
+            <div class="section card-section" style="background-color: #FDFBF9;">
+                <div class="ornament">💖</div>
+                <h2>Our Story</h2>
+                <div class="script-text" style="line-height: 1.9; font-size: 11.5pt;">
+                    "Dari sebuah perkenalan yang sederhana,<br>
+                    lahirlah sebuah persahabatan.<br>
+                    Dari persahabatan yang ikhlas,<br>
+                    tumbuh rasa kasih dan sayang.<br>
+                    Kini dengan izin-Nya,<br>
+                    kami melangkah ke fasa yang lebih bermakna<br>
+                    menuju alam perkahwinan."
+                </div>
+            </div>
+
+            <!-- BAHAGIAN GALERI FOTO (DIPAPARKAN SELEPAS OPEN INVITATION) -->
+            <div class="section card-section">
+                <div class="ornament">📸</div>
+                <h2>Momen Bahagia</h2>
+                <p style="font-size: 10.5pt; color: #6E5D53; margin-bottom: 5px;">
+                    “Setiap kenangan adalah lukisan indah yang diukir waktu.”
+                </p>
+                
+                <div class="gallery-grid">
+                    <!-- Anda boleh tukar nama fail '1.jpg', '2.jpg', dll kepada gambar pertunangan sebenar anda -->
+                    <div class="gallery-item" onclick="zoomPhoto('1.jpg')">
+                        <img src="1.jpg" onerror="this.src='https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'" alt="Foto 1">
+                    </div>
+                    <div class="gallery-item" onclick="zoomPhoto('2.jpg')">
+                        <img src="2.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'" alt="Foto 2">
+                    </div>
+                    <div class="gallery-item" onclick="zoomPhoto('3.jpg')">
+                        <img src="3.jpg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'" alt="Foto 3">
+                    </div>
+                    <div class="gallery-item" onclick="zoomPhoto('4.jpg')">
+                        <img src="4.jpg" onerror="this.src='https://images.unsplash.com/photo-1519225495810-7512c696505a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'" alt="Foto 4">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section card-section" id="rsvp-section">
+                <div class="ornament">💌</div>
+                <h2>Sahkan Kehadiran (RSVP)</h2>
+                <p style="font-size: 10.5pt; color: #555;">
+                    Mohon sahkan kehadiran anda sebelum <b>1 Disember 2026</b> untuk urusan katering dewan.
+                </p>
+
+                <div class="rsvp-form">
+                    <div class="form-group">
+                        <label for="nama_tetamu">Nama Penuh Anda</label>
+                        <input type="text" id="nama_tetamu" class="form-input" placeholder="Masukkan nama penuh anda">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status Kehadiran</label>
+                        <div class="form-radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="status_hadir" value="Hadir" checked> Saya Akan Hadir
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="status_hadir" value="Tidak Hadir"> Maaf, Tidak Dapat Hadir
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jumlah_pax">Jumlah Pax (Jika Hadir)</label>
+                        <select id="jumlah_pax" class="form-input">
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn" id="btnSubmit" onclick="prosesKehadiran()">
+                        ✨ Sahkan Kehadiran Sekarang
+                    </button>
+                </div>
+
+                <p class="script-text" style="margin-top: 35px; font-size: 11pt;">
+                    "Sesungguhnya kehadiran dan doa restu anda amat kami hargai."
+                </p>
+                
+                <p class="footer-text">💖 Nick & Melbie 💖</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        var audio = document.getElementById("myAudio");
+        var musicBtn = document.getElementById("musicBtn");
+
+        function openInvitation() {
+            document.getElementById("envelopeOverlay").classList.add("slide-up");
+            
+            audio.play().catch(function(error) {
+                console.log("Browser menyekat autoplay sebelum interaksi:", error);
+            });
+            
+            musicBtn.style.display = "flex";
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.classList.add("spinning");
+                musicBtn.innerHTML = "🎵";
+            } else {
+                audio.pause();
+                musicBtn.classList.remove("spinning");
+                musicBtn.innerHTML = "🔇";
+            }
+        }
+
+        // Paparan Pop-up Tersuai (Custom Modal)
+        function showModal(msg) {
+            document.getElementById('modalMessage').innerHTML = msg;
+            document.getElementById('customModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.remove('active');
+        }
+
+        // Fungsi Zum Gambar Galeri (Lightbox)
+        function zoomPhoto(imgSrc) {
+            var lightboxOverlay = document.getElementById('lightboxOverlay');
+            var lightboxImg = document.getElementById('lightboxImg');
+            
+            // Set sumber imej mengikut gambar yang diklik
+            lightboxImg.src = imgSrc;
+            
+            // Jika fail tidak wujud secara lokal, gunakan imej premium Unsplash sebagai fallback automatik
+            lightboxImg.onerror = function() {
+                if(imgSrc === '1.jpg') lightboxImg.src = 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80';
+                else if(imgSrc === '2.jpg') lightboxImg.src = 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80';
+                else if(imgSrc === '3.jpg') lightboxImg.src = 'https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80';
+                else if(imgSrc === '4.jpg') lightboxImg.src = 'https://images.unsplash.com/photo-1519225495810-7512c696505a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80';
+            };
+
+            lightboxOverlay.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxOverlay').classList.remove('active');
+        }
+
+        // Pautan Google Apps Script Web App anda yang aktif
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxPDglyksJCtfDhmdo7Mlbir6QWt7hRQVuub4tw9Cp-KDU4pkMJuQtUrtAGYmvlvXQ/exec'; 
+
+        function prosesKehadiran() {
+            var nama = document.getElementById('nama_tetamu').value.trim();
+            var status = document.querySelector('input[name="status_hadir"]:checked').value;
+            var pax = document.getElementById('jumlah_pax').value;
+            var btn = document.getElementById('btnSubmit');
+
+            if (nama === "") {
+                showModal("Sila masukkan nama anda terlebih dahulu.");
+                return;
+            }
+
+            // Tukar teks butang tanda proses berjalan
+            btn.innerHTML = "Menyimpan data... ⏳";
+            btn.disabled = true;
+
+            var formData = new URLSearchParams();
+            formData.append('nama', nama);
+            formData.append('status', status);
+            formData.append('pax', status === 'Tidak Hadir' ? '0' : pax);
+
+            // Hantar ke Google Sheets secara latar belakang (background) tanpa sebarang tetingkap WhatsApp dibuka
+            fetch(scriptURL, { 
+                method: 'POST', 
+                body: formData,
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                }
+            })
+            .then(response => {
+                // Tunjukkan pop-up mesej kejayaan yang anggun
+                showModal("Terima kasih, <b>" + nama + "</b>!<br><br>Pilihan kehadiran anda telah berjaya disimpan ke dalam rekod.");
+                
+                // Reset semula butang dan kotak nama
+                btn.innerHTML = "✨ Sahkan Kehadiran Sekarang";
+                btn.disabled = false;
+                document.getElementById('nama_tetamu').value = ''; 
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                showModal("Maaf, terdapat masalah rangkaian. Kehadiran anda tidak dapat direkodkan secara dalam talian.");
+                
+                btn.innerHTML = "✨ Sahkan Kehadiran Sekarang";
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
